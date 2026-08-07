@@ -37,7 +37,7 @@ export default function ForgotPassword({ status }) {
                     type="email"
                     name="email"
                     value={data.email}
-                    className="mt-1 block w-full"
+                    className="bg-white mt-1 mb-1 py-2 px-4 block w-full"
                     isFocused={true}
                     onChange={(e) => setData('email', e.target.value)}
                 />

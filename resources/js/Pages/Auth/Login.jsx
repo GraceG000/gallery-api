@@ -34,7 +34,7 @@ export default function Login ({ status, canResetPassword }) {
             <form onSubmit={submit}>
                 <div className='px-4 py-1 grid grid-rows-3 gap-1'>
                     <div className='header-section'>
-                        <div className='mb-4'>
+                        <div className='mb-2'>
                             <h1 className='text-3xl text-black text-center'>
                                 Upload. Filter. Describe.
                             </h1>
@@ -111,33 +111,36 @@ export default function Login ({ status, canResetPassword }) {
                     </div>
 
                     <div className='bottom section'>
-                        <div className='flex items-center justify-between mt-4'>
-                            <div className='text-gray-500'>
-                                Don't have an account?
+                        <div className='flex items-center justify-content mt-4'>
+                            <div className='text-gray-500 text-[0.8rem]'>
+                                No account?
                                 <Link
                                     href={route('register')}
-                                    className='px-2 text-gray-500 underline'
+                                    className='px-2 text-gray-500 underline text-[0.8rem]'
                                 >
                                     Register
                                 </Link>
                             </div>
-                            <div>|</div>
-                            <div className=''>
+                            <div className='text-[0.8rem] mr-1'>|</div>
+                            <div className='flex items-center justify-center'>
+                                <div>
                                 {canResetPassword && (
                                     <Link
                                         href={route('password.request')}
-                                        className='rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2'
+                                        className='rounded-md text-[0.8rem] text-gray-600 underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2'
                                     >
                                         Forgot your password?
                                     </Link>
                                 )}
-
+                                </div>
+                                <div>
                                 <PrimaryButton
                                     className='ms-4'
                                     disabled={processing}
                                 >
                                     Log in
                                 </PrimaryButton>
+                                </div>
                             </div>
                         </div>
                     </div>
