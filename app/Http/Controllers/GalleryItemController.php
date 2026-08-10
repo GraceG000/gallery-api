@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\GalleryItem;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Inertia\Inertia;
 
 class GalleryItemController extends Controller
 {
@@ -14,8 +15,11 @@ class GalleryItemController extends Controller
     //GET /api/gallery - return all items...
     public function index()
     {
-        return GalleryItem::all();
-    }
+        $galleryItems = GalleryItem::all();
+        return Inertia::render('Dashboard',[
+            'galleryItems' => $galleryItems
+        ]);
+    }  
 
     /**
      * Store a newly created resource in storage.
